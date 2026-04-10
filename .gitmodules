@@ -1,0 +1,3 @@
+[submodule "homelab-private"]
+	path = homelab-private
+	url = git@github.com:shivshivshiv/homelab-private.git
