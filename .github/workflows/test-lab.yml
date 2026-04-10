@@ -1,0 +1,34 @@
+name: Lab Runner Verification
+on: [push, workflow_dispatch]
+
+jobs:
+  verify-runner:
+    runs-on: [self-hosted, ephemeral]
+    steps:
+      - name: Checkout Public Repo
+        uses: actions/checkout@v4
+        with:
+          # This tells GitHub to use your SSH keys for the submodule
+          ssh-key: ${{ secrets.PRIVATE_SSH_KEY }}
+          submodules: 'recursive'
+
+      - name: Verify Environment
+        run: |
+          echo "Checking Network..."
+          ip addr show eth0 | grep eth0 | head -n 1
+          
+          echo "Checking Submodule Access..."
+          ls -la homelab-private/
+          
+          echo "Checking Podman..."
+          podman version
+          
+      - name: Test Private IaC Read
+        run: |
+          # Replace 'config.yaml' with a file that exists in your private repo
+          if [ -f "homelab-private/README.md" ]; then
+            echo "Successfully read private configuration."
+          else
+            echo "Private config not found!"
+            exit 1
+          fi
