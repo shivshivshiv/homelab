@@ -12,6 +12,7 @@ jobs:
           # This tells GitHub to use your SSH keys for the submodule
           ssh-key: ${{ secrets.PRIVATE_SSH_KEY }}
           submodules: 'recursive'
+          persist-credentials: false
 
       - name: Verify Environment
         run: |
